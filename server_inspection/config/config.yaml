@@ -1,0 +1,67 @@
+# ============================================
+# 华为5280HF服务器巡检系统配置文件
+# ============================================
+# 复制此文件为 config.yaml 并修改配置
+# ============================================
+
+# SSH连接配置
+ssh:
+  port: 22
+  username: "root"
+  password: "your_password_here"
+  timeout: 30
+  max_retries: 3
+  retry_delay: 5
+
+# 并发配置
+# 对于2000-3000台服务器，建议根据网络情况调整
+# max_workers: 并发线程数，建议50-200
+# max_concurrent_connections: 最大并发连接数，建议与max_workers一致
+concurrency:
+  max_workers: 100
+  max_concurrent_connections: 100
+  queue_size: 200
+
+# 服务器列表获取配置
+# source 可选值:
+#   - config_file: 从配置文件读取
+#   - cmdb: 从CMDB API动态获取
+server_list:
+  source: "config_file"
+  # 当 source 为 config_file 时使用
+  config_path: "./servers.txt"
+  
+  # 当 source 为 cmdb 时使用
+  # dynamic_url: "http://your-cmdb-api/api/servers"
+  # dynamic_api_key: "your_api_key_here"
+  # timeout: 60
+  # cache_enabled: true
+  # cache_ttl: 3600
+
+# 巡检配置
+inspection:
+  # 启用的检查项
+  # power: 电源状态检查
+  # disk: 硬盘状态检查
+  # cpu: CPU状态检查
+  # memory: 内存状态检查
+  # fan: 风扇状态检查
+  enabled_checks:
+    - power
+    - disk
+    - cpu
+    - memory
+    - fan
+  
+  # 每个检查项的超时时间（秒）
+  timeout_per_check: 15
+  # 单台服务器总超时时间（秒）
+  total_timeout_per_server: 120
+
+# 输出配置
+output:
+  format: "xlsx"
+  output_dir: "./reports"
+  filename_template: "inspection_report_{timestamp}.xlsx"
+  include_timestamp: true
+  timestamp_format: "%Y%m%d_%H%M%S"

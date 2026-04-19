@@ -1,0 +1,13 @@
+# 华为5280HF服务器巡检系统依赖包
+
+# SSH连接
+paramiko>=3.0.0
+
+# Excel报告生成
+openpyxl>=3.1.0
+
+# HTTP请求（用于CMDB API）
+requests>=2.28.0
+
+# YAML配置文件解析（可选）
+pyyaml>=6.0

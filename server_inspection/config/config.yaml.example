@@ -1,0 +1,47 @@
+
+# ============================================
+# 华为5280HF服务器巡检系统配置文件
+# ============================================
+
+# SSH连接配置
+ssh:
+  port: 22
+  username: "root"
+  password: "your_password_here"
+  timeout: 30
+  max_retries: 3
+  retry_delay: 5
+
+# 并发配置
+concurrency:
+  max_workers: 50
+  max_concurrent_connections: 50
+  queue_size: 100
+
+# 服务器列表获取配置
+server_list:
+  source: "dynamic"
+  dynamic_url: "http://your-cmdb-api/api/servers"
+  dynamic_api_key: "your_api_key_here"
+  timeout: 60
+  cache_enabled: true
+  cache_ttl: 3600
+
+# 巡检配置
+inspection:
+  enabled_checks:
+    - power
+    - disk
+    - cpu
+    - memory
+    - fan
+  timeout_per_check: 10
+  total_timeout_per_server: 60
+
+# 输出配置
+output:
+  format: "xlsx"
+  output_dir: "./reports"
+  filename_template: "inspection_report_{timestamp}.xlsx"
+  include_timestamp: true
+  timestamp_format: "%Y%m%d_%H%M%S"
